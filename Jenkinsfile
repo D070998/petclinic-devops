@@ -2,6 +2,11 @@ pipeline {
 
     agent any
 
+    environment {
+        IMAGE_NAME = "divyadange/petclinic"
+        IMAGE_TAG = "v1"
+    }
+
     stages {
 
         stage('Checkout') {
@@ -15,6 +20,12 @@ pipeline {
             steps {
                 sh 'chmod +x mvnw'
                 sh './mvnw clean package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
 
